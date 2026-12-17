@@ -6,6 +6,9 @@ Open to work anywhere in the UAE, Europe or the US — part-time, freelance & fu
 
 Live portfolio: https://mujaphphar.github.io/Ali-s-portfolio/
 
+## Background
+Based in Dubai for 13 years — 5 years customer service, 3 years hospitality (waiter), 5 years sales, with multiple good-work and best-seller awards. I bring real customer, sales and business understanding to the web apps I build.
+
 ## Featured projects (live demos in my portfolio)
 
 - **Salon Booking System** — service, stylist, date and time-slot selection with validation, confirmation reference and cancellable bookings.
