@@ -1,6 +1,8 @@
 # Mujaphphar Ali Mu
 
-Aspiring Full-Stack Web Developer based in Dubai, UAE. Available for part-time, freelance and project-based work (Dubai / remote).
+Aspiring Full-Stack Web Developer based in Dubai, UAE.
+
+Open to work anywhere in the UAE, Europe or the US — part-time, freelance & full-time. Ready to relocate for the right opportunity. Currently based in Dubai, UAE.
 
 Live portfolio: https://mujaphphar.github.io/Ali-s-portfolio/
 
