@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Mujaphphar Ali Mu — aspiring full-stack web developer in Dubai, available for part-time, freelance and project-based work. Live demos: booking system, e-commerce storefront, business dashboard, currency and weather API tools." />
+<link rel="icon" href="data:," />
+<title>Mujaphphar Ali Mu — Web Developer in Dubai · Part-Time &amp; Freelance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080b11;--bg2:#0d1119;--panel:#121826;--panel2:#182033;
+    --ink:#f3f5fa;--muted:#a9b3c6;--faint:#707b92;--line:#222b40;
+    --lime:#c9f16f;--lime-ink:#1b2806;--amber:#ffb454;--sky:#6fc3ff;
+    --rose:#ff7a93;--violet:#b79cff;--teal:#5ee0c0;--radius:20px;
+    --grad:linear-gradient(92deg,var(--lime),var(--teal) 55%,var(--sky));
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  .fx-grid>*,.adm-form>*,.shop-bar>*,.bk-grid>*,.kpis>*,.wx-stats>*,.dash-grid>*,.hero-grid>*,.about-grid>*,.skills-grid>*,.adm-cols>*{min-width:0}
+  .text-input,.select-input{min-width:0}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);line-height:1.65;
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(900px 480px at 85% -120px,rgba(201,241,111,.09),transparent 65%),
+               radial-gradient(800px 460px at -160px 22%,rgba(111,195,255,.07),transparent 65%),var(--bg);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  ::selection{background:var(--lime);color:var(--lime-ink)}
+  a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+  h1,h2,h3{font-family:"Sora",sans-serif}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  html.js .reveal.in,.reveal.in{opacity:1;transform:none}
+
+  nav{position:sticky;top:0;z-index:60;background:rgba(8,11,17,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap;padding:6px 0}
+  .brand{font-family:"Sora",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:1.08rem;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:42px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);flex:none}
+  .nav-links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:9px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--ink);background:var(--panel2)}
+  .nav-cta{background:var(--lime);color:var(--lime-ink)!important}
+  .nav-cta:hover{background:#d8ff8a!important}
+
+  .hero{padding:72px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(760px 420px at 70% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(760px 420px at 70% 0%,#000 30%,transparent 75%);}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:46px;align-items:center;position:relative}
+  .status{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(201,241,111,.4);background:rgba(201,241,111,.08);border-radius:999px;padding:8px 15px;font-size:.86rem;font-weight:800;color:var(--lime)}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(201,241,111,0)}100%{box-shadow:0 0 0 0 rgba(201,241,111,0)}}
+  h1{font-size:clamp(2.7rem,7vw,4.8rem);line-height:1.02;letter-spacing:-.035em;margin:24px 0 14px;font-weight:800}
+  h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:clamp(1.1rem,2.6vw,1.42rem);font-weight:800;margin:0 0 16px;min-height:1.5em}
+  .role .typed{color:var(--sky)}
+  .caret{display:inline-block;width:3px;height:1.05em;background:var(--lime);vertical-align:-.16em;margin-left:3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lede{color:var(--muted);font-size:1.06rem;max-width:36rem;margin:0 0 28px}
+  .lede strong{color:var(--ink)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:.98rem;text-decoration:none;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-lime{background:var(--lime);color:var(--lime-ink)}.btn-lime:hover{background:#d8ff8a}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--panel2)}
+  .btn-sm{min-height:48px;padding:11px 20px}
+  .hero-meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .hero-meta div{min-width:96px}
+  .hero-meta b{display:block;font-family:"Sora",sans-serif;font-size:1.42rem;letter-spacing:-.02em;line-height:1.15}
+  .hero-meta span{color:var(--faint);font-size:.82rem;font-weight:700}
+
+  .dash{background:linear-gradient(165deg,var(--panel2),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  .dash-head b{font-family:"Sora",sans-serif}
+  .dash-head span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint)}
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dash-cell{background:rgba(8,11,17,.55);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .dash-cell small{display:block;color:var(--faint);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+  .dash-cell .big{font-family:"Sora",sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .dash-cell .sub{color:var(--muted);font-size:.85rem}
+  .dash-foot{margin-top:14px;color:var(--faint);font-size:.84rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .dash-foot a{color:var(--lime);font-weight:800;text-decoration:none}
+
+  section{padding:68px 0}section+section{border-top:1px solid var(--line)}
+  .sec-head{max-width:47rem;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(1.95rem,4.6vw,2.7rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 10px;font-weight:800}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.03rem}
+  .sec-tag{font-family:"IBM Plex Mono",monospace;color:var(--lime);font-size:.85rem;margin:0 0 12px}
+
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:46px;align-items:start}
+  .about-grid p{color:var(--muted);margin:0 0 16px;font-size:1.05rem}
+  .about-grid p strong{color:var(--ink)}
+  .fact-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .fact-list li{display:flex;justify-content:space-between;gap:16px;padding:15px 18px;background:var(--panel);font-size:.95rem}
+  .fact-list li+li{border-top:1px solid var(--line)}
+  .fact-list span{color:var(--faint);font-weight:700;flex:none}
+  .fact-list b{text-align:right}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .service{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:25px;transition:border-color .2s ease,transform .2s ease}
+  .service:hover{border-color:#33415f;transform:translateY(-3px)}
+  .service .icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:15px}
+  .service h3{margin:0 0 7px;font-size:1.18rem;letter-spacing:-.02em}
+  .service p{margin:0;color:var(--muted);font-size:.96rem}
+
+  /* projects */
+  .project{border:1px solid var(--line);border-radius:24px;background:linear-gradient(170deg,var(--bg2),#0a0e16);padding:32px;margin-bottom:26px}
+  .project-top{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+  .proj-num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem;width:47px;height:47px;flex:none;display:grid;place-items:center;border-radius:14px}
+  .project h3{margin:2px 0 6px;font-size:1.56rem;letter-spacing:-.025em;line-height:1.15}
+  .project .desc{color:var(--muted);margin:0;max-width:42rem}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:.73rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)}
+  .demo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .learned{margin-top:18px;color:var(--muted);font-size:.95rem}
+  .learned b{color:var(--ink)}
+  .learned code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--panel2);padding:2px 7px;border-radius:6px;color:var(--lime)}
+  .field-label{display:block;font-weight:800;font-size:.9rem;margin-bottom:8px}
+  .text-input,.select-input{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 15px;font-size:1rem;color-scheme:dark}
+  .text-input::placeholder{color:var(--faint)}
+  .text-input:focus,.select-input:focus{outline:3px solid rgba(111,195,255,.4);outline-offset:1px;border-color:var(--sky)}
+  .hint{color:var(--faint);font-size:.87rem;margin:12px 0 0}
+  .error{color:var(--rose);font-weight:700;font-size:.93rem;margin:12px 0 0;min-height:1.2em}
+  .success-box{border:1px solid rgba(201,241,111,.45);background:rgba(201,241,111,.08);border-radius:16px;padding:20px;margin-top:20px}
+  .success-box h4{margin:0 0 6px;font-family:"Sora",sans-serif;font-size:1.12rem;color:var(--lime)}
+  .success-box p{margin:3px 0;color:var(--muted)}
+  .success-box .ref{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-weight:600}
+  .source-line{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--faint);margin:16px 0 0}
+  .chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:8px 15px;font-weight:800;font-size:.87rem;min-height:38px}
+  .chip:hover{color:var(--ink)}
+  .chip.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+
+  /* booking */
+  .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .slot-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .slot{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:800;min-height:44px;font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+  .slot:hover:not(:disabled){border-color:var(--lime)}
+  .slot.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+  .slot:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+  .bk-list{list-style:none;margin:14px 0 0;padding:0}
+  .bk-list li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:13px 4px;border-bottom:1px solid var(--line)}
+  .bk-list .what{flex:1;min-width:190px}
+  .bk-list .what b{display:block}
+  .bk-list .what span{color:var(--faint);font-size:.86rem}
+  .del-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;min-height:36px;padding:6px 12px;font-weight:800;font-size:.84rem}
+  .del-btn:hover{color:var(--rose);border-color:var(--rose)}
+  .sub-title{font-family:"Sora",sans-serif;font-weight:700;margin:26px 0 4px;font-size:1.05rem}
+
+  /* shop */
+  .shop-bar{display:grid;grid-template-columns:1.5fr 1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+  .cat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+  .product .thumb{height:118px;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.04em;color:rgba(255,255,255,.92)}
+  .product .body{padding:15px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .product .cat{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .product h4{margin:0;font-family:"Sora",sans-serif;font-size:1rem;letter-spacing:-.01em}
+  .product .price{font-weight:800;color:var(--lime);margin:2px 0 10px}
+  .product .actions{display:flex;gap:8px;margin-top:auto}
+  .product .actions button{flex:1;min-height:42px;border-radius:10px;font-weight:800;font-size:.88rem}
+  .add-btn{background:var(--lime);color:var(--lime-ink);border:0}
+  .view-btn{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .cart-btn{position:relative;padding-right:36px}
+  .cart-count{position:absolute;top:-8px;right:6px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:800;min-width:21px;height:21px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+  .shop-empty{grid-column:1/-1;text-align:center;color:var(--faint);padding:34px 10px;border:1px dashed #2c3852;border-radius:14px}
+
+  .overlay{position:fixed;inset:0;background:rgba(3,5,9,.68);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(410px,94vw);background:var(--bg2);border-left:1px solid var(--line);z-index:90;transform:translateX(105%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .drawer.open{transform:none;visibility:visible;transition:transform .3s ease}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+  .drawer-head b{font-family:"Sora",sans-serif;font-size:1.15rem}
+  .icon-btn{border:1px solid var(--line);background:transparent;color:var(--muted);width:38px;height:38px;border-radius:10px;font-size:1rem}
+  .drawer-body{flex:1;overflow-y:auto;padding:18px 22px}
+  .cart-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .cart-item .swatch{width:44px;height:44px;border-radius:11px;flex:none;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;color:#fff;font-size:.8rem}
+  .cart-item .info{flex:1;min-width:0}
+  .cart-item .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cart-item .info span{color:var(--faint);font-size:.85rem}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800}
+  .drawer-foot{border-top:1px solid var(--line);padding:18px 22px}
+  .total-row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
+  .total-row.grand{font-size:1.12rem;font-family:"Sora",sans-serif}
+  .drawer-foot .btn{width:100%;margin-top:12px}
+  .modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px}
+  .modal.open{display:grid}
+  .modal-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:26px;position:relative;z-index:2}
+  .modal .overlay{position:absolute}
+  .qv-thumb{height:170px;border-radius:16px;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:2.4rem;color:rgba(255,255,255,.92);margin-bottom:18px}
+  .modal-card h3{margin:0 0 6px;font-size:1.4rem}
+  .modal-card .price{color:var(--lime);font-weight:800;font-size:1.2rem;margin:0 0 10px}
+  .modal-card p{color:var(--muted)}
+  .checkout-grid{display:grid;gap:12px;margin-top:6px}
+
+  /* admin dashboard */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+  .kpi{background:rgba(8,11,17,.5);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kpi small{display:block;color:var(--faint);font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  .kpi b{font-family:"Sora",sans-serif;font-size:1.3rem;letter-spacing:-.02em}
+  .adm-form{display:grid;grid-template-columns:1.6fr 1fr 1.1fr auto;gap:12px;align-items:end}
+  .type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:5px;min-height:50px}
+  .type-toggle button{border:0;border-radius:8px;background:transparent;color:var(--muted);font-weight:800;min-height:38px}
+  .type-toggle button.on-expense{background:rgba(255,122,147,.18);color:var(--rose)}
+  .type-toggle button.on-income{background:rgba(201,241,111,.16);color:var(--lime)}
+  .adm-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start;margin-top:8px}
+  .adm-search{margin:18px 0 6px}
+  .rec-list{list-style:none;margin:0;padding:0}
+  .rec-list li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  .cat-dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .rec-list .what{flex:1;min-width:0}
+  .rec-list .what b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-list .what span{color:var(--faint);font-size:.83rem}
+  .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+  .amt.plus{color:var(--lime)}.amt.minus{color:var(--rose)}
+  .exp-empty{color:var(--faint);text-align:center;padding:24px 10px;border:1px dashed #2c3852;border-radius:14px}
+  .bar-row{margin-bottom:13px}
+  .bar-label{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:5px}
+  .bar-label span{color:var(--muted);font-weight:700}
+  .bar-label b{font-family:"IBM Plex Mono",monospace;font-size:.83rem}
+  .bar-track{height:10px;border-radius:99px;background:var(--bg);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;transition:width .5s ease}
+
+  /* api tools */
+  .api-sub{font-family:"Sora",sans-serif;font-weight:700;font-size:1.08rem;margin:0 0 16px}
+  .api-sub:not(:first-child){margin-top:34px}
+  .fx-grid{display:grid;grid-template-columns:1.3fr 1fr auto 1fr;gap:12px;align-items:end}
+  .swap-btn{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--lime);font-size:1.25rem;display:grid;place-items:center;transition:transform .3s ease}
+  .swap-btn:hover{transform:rotate(180deg)}
+  .fx-result{margin-top:22px;text-align:center;padding:20px 16px;border:1px dashed #2c3852;border-radius:16px;background:rgba(8,11,17,.5)}
+  .fx-result .from{color:var(--muted);font-weight:700;margin:0}
+  .fx-result .to{font-family:"Sora",sans-serif;font-size:clamp(1.9rem,6vw,2.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:4px 0;color:var(--lime)}
+  .fx-result .rate{color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:.83rem;margin:0}
+  .quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+  .weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .wx{border-radius:18px;padding:24px;border:1px solid var(--line)}
+  .wx.dubai{background:linear-gradient(160deg,rgba(255,180,84,.16),rgba(255,122,147,.05) 60%),var(--bg2)}
+  .wx.ktm{background:linear-gradient(160deg,rgba(111,195,255,.16),rgba(94,224,192,.05) 60%),var(--bg2)}
+  .wx .city{font-family:"Sora",sans-serif;font-weight:800;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .wx .city span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint);font-weight:500}
+  .wx .temp{font-family:"Sora",sans-serif;font-size:3.3rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:12px 0 2px}
+  .wx .cond{color:var(--muted);font-weight:700;margin:0 0 18px}
+  .wx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .wx-stats div{background:rgba(8,11,17,.5);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .wx-stats small{display:block;color:var(--faint);font-weight:800;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase}
+  .wx-stats b{font-size:.98rem}
+  .wx .loading{color:var(--muted);padding:24px 0;text-align:center;font-weight:700}
+
+  /* skills split */
+  .skills-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+  .skill-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:26px}
+  .skill-panel h3{margin:0 0 4px;font-size:1.22rem}
+  .skill-panel .panel-sub{color:var(--faint);margin:0 0 20px;font-size:.92rem}
+  .skill-row{margin-bottom:15px}
+  .skill-row .row-top{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
+  .skill-row .row-top b{font-weight:800}
+  .skill-row .row-top span{color:var(--faint);font-size:.85rem;text-align:right}
+  .skill-row .bar{height:5px;border-radius:99px;background:var(--panel2);margin-top:7px;overflow:hidden}
+  .skill-row .bar i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+  .roadmap{list-style:none;margin:0;padding:0}
+  .roadmap li{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .roadmap li:last-child{border-bottom:0}
+  .roadmap .step{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;color:var(--amber);border:1px solid rgba(255,180,84,.45);border-radius:99px;padding:3px 9px;flex:none;margin-top:2px}
+  .roadmap b{display:block}
+  .roadmap span{color:var(--muted);font-size:.9rem}
+
+  /* why hire */
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .why{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:25px}
+  .why h3{margin:0 0 7px;font-size:1.16rem}
+  .why p{margin:0;color:var(--muted);font-size:.97rem}
+  .why .num{font-family:"IBM Plex Mono",monospace;color:var(--lime);font-size:.85rem;display:block;margin-bottom:12px}
+
+  .contact-box{border:1px solid var(--line);border-radius:26px;padding:46px 32px;text-align:center;background:radial-gradient(600px 280px at 50% -50px,rgba(201,241,111,.13),transparent 70%),var(--bg2)}
+  .contact-box h2{font-size:clamp(1.85rem,4.6vw,2.55rem);letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+  .contact-box p{color:var(--muted);max-width:38rem;margin:0 auto 26px}
+  .contact-actions{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;text-align:left;margin-top:6px}
+  .contact-link{display:flex;align-items:center;gap:14px;min-height:76px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(8,11,17,.55);text-decoration:none;transition:transform .15s ease,border-color .15s ease,background .15s ease;min-width:0}
+  .contact-link:hover{transform:translateY(-2px);border-color:#3a4a6b;background:var(--panel)}
+  .contact-link .c-icon{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--panel2);color:var(--lime)}
+  .contact-link small{display:block;color:var(--faint);font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  .contact-link b{display:block;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+  .contact-link .c-arrow{margin-left:auto;color:var(--faint);font-weight:800;flex:none}
+  .contact-link.primary{background:#128c4b;border-color:#128c4b;color:#fff;box-shadow:0 14px 34px rgba(18,140,75,.28)}
+  .contact-link.primary:hover{background:#159a52;border-color:#159a52}
+  .contact-link.primary .c-icon{background:rgba(255,255,255,.16);color:#fff}
+  .contact-link.primary small{color:rgba(255,255,255,.82)}
+  .contact-link.primary .c-arrow{color:rgba(255,255,255,.85)}
+  .contact-location{margin:22px 0 0!important;font-size:.95rem}
+  .contact-location b{color:var(--ink)}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+  .foot-links a{color:var(--muted);font-weight:700;text-decoration:none}
+  .foot-links a:hover{color:var(--lime)}
+  footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:.9rem}
+  .foot-in b{color:var(--muted)}
+
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.skills-grid{grid-template-columns:1fr}
+    .services{grid-template-columns:1fr 1fr}
+    .product-grid{grid-template-columns:1fr 1fr}
+    .adm-cols{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .hero{padding:48px 0 44px}section{padding:50px 0}
+    .project{padding:24px 18px}.demo{padding:20px 16px}
+    .tags{margin-left:0}
+    .bk-grid,.weather-grid,.why-grid,.services,.contact-actions{grid-template-columns:1fr}
+    .contact-box{padding:36px 20px}
+    .fx-grid{grid-template-columns:1fr 1fr}
+    .swap-btn{grid-column:1/-1;justify-self:center;transform:rotate(90deg)}
+    .swap-btn:hover{transform:rotate(270deg)}
+    .adm-form{grid-template-columns:1fr 1fr}
+    .adm-form .btn{grid-column:1/-1}
+    .shop-bar{grid-template-columns:1fr 1fr}
+    .shop-bar .cart-btn{grid-column:1/-1}
+  }
+  @media (max-width:560px){
+    .nav-links{margin-left:0;width:100%}
+    .nav-links a{padding:9px 8px;font-size:.88rem}
+    .product-grid{grid-template-columns:1fr}
+    .adm-form{grid-template-columns:1fr}
+    .status{font-size:.8rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .caret,.status i{animation:none}
+    .btn,.service,.swap-btn,.drawer,.overlay,.bar-fill{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Ali&nbsp;Mu</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#why">Why me</a>
+      <a class="nav-cta" href="#contact">Hire me part-time</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status"><i aria-hidden="true"></i>Available for part-time, freelance &amp; project-based work in Dubai / remote</span>
+      <h1>Mujaphphar<br>Ali <span class="accent">Mu</span></h1>
+      <p class="role">Aspiring Full-Stack Developer — I build <span class="typed" id="typed">booking systems</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lede">Dubai-based, ready to start, and training every day in full-stack development. Below are <strong>original, working demos</strong> of what businesses actually hire for — <strong>bookings, online stores, dashboards and live API tools</strong>. Try every one, right here.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" href="#projects">Try the live demos</a>
+        <a class="btn btn-ghost" href="#why">Why hire me part-time</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>4</b><span>Business-ready demos</span></div>
+        <div><b>Dubai</b><span>Based · remote-friendly</span></div>
+        <div><b>Node.js</b><span>Currently mastering</span></div>
+      </div>
+    </div>
+
+    <div class="dash" aria-label="Live preview">
+      <div class="dash-head"><b>Live right now</b><span id="dash-clock">—</span></div>
+      <div class="dash-grid">
+        <div class="dash-cell"><small>Dubai</small><div class="big" id="dash-dubai">…</div><div class="sub" id="dash-dubai-sub">loading weather</div></div>
+        <div class="dash-cell"><small>Kathmandu</small><div class="big" id="dash-ktm">…</div><div class="sub" id="dash-ktm-sub">loading weather</div></div>
+        <div class="dash-cell"><small>1 AED → NPR</small><div class="big" id="dash-fx">…</div><div class="sub">dirham to rupee</div></div>
+        <div class="dash-cell"><small>1 USD → AED</small><div class="big" id="dash-usd">…</div><div class="sub">dollar to dirham</div></div>
+      </div>
+      <div class="dash-foot"><span id="dash-note">Real data, fetched in your browser.</span><a href="#projects">Open the demos ↓</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">// about</p>
+        <h2>From Dubai, building for real businesses</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>Hi, I'm <strong>Ali</strong> — an aspiring full-stack web developer based in <strong>Dubai</strong>, with roots in <strong>Nepal</strong>. I'm looking for <strong>part-time, freelance and project-based work</strong> where I can deliver useful websites while I keep levelling up.</p>
+          <p>My current toolkit is <strong>HTML, CSS, JavaScript, DOM manipulation, Bootstrap, Node.js and npm</strong>, with <strong>REST API integration</strong> demonstrated in the live tools below. Next on my roadmap — the stack Dubai employers ask for most: <strong>Express, Git &amp; GitHub, React, TypeScript, Tailwind CSS and databases</strong>.</p>
+          <p>The four demos on this page were created for this portfolio around real business needs, and I'm studying the code behind each one so I can build, explain and extend them for clients.</p>
+        </div>
+        <ul class="fact-list reveal">
+          <li><span>Name</span><b>Mujaphphar Ali Mu</b></li>
+          <li><span>Based in</span><b>Dubai, UAE</b></li>
+          <li><span>Available for</span><b>Part-time · Freelance · Projects</b></li>
+          <li><span>Working with</span><b>HTML · CSS · JavaScript · Node.js</b></li>
+          <li><span>Learning next</span><b>React · TypeScript · Tailwind</b></li>
+          <li><span>Start</span><b>Ready to begin</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">// services</p>
+        <h2>What I can do for your business</h2>
+        <p>The work Dubai's small businesses and startups hire for most — delivered part-time or per project, explained in plain language.</p>
+      </div>
+      <div class="services">
+        <article class="service reveal">
+          <div class="icon" style="background:rgba(201,241,111,.14);color:var(--lime)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+          <h3>Business landing pages</h3>
+          <p>Fast, mobile-first pages that turn visitors into calls and WhatsApp messages — menus, prices, galleries, location.</p>
+        </article>
+        <article class="service reveal">
+          <div class="icon" style="background:rgba(255,180,84,.14);color:var(--amber)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></div>
+          <h3>E-commerce storefronts</h3>
+          <p>Product catalogues with search, filters, cart and checkout flow — the demo below shows the full journey.</p>
+        </article>
+        <article class="service reveal">
+          <div class="icon" style="background:rgba(111,195,255,.14);color:var(--sky)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Booking systems</h3>
+          <p>Appointments for salons, clinics and services: choose service, staff and time slot, get a confirmation reference.</p>
+        </article>
+        <article class="service reveal">
+          <div class="icon" style="background:rgba(94,224,192,.14);color:var(--teal)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h3>Dashboards &amp; admin panels</h3>
+          <p>Sales and expense tracking with KPI cards, searchable records and category charts — see your business at a glance.</p>
+        </article>
+        <article class="service reveal">
+          <div class="icon" style="background:rgba(183,156,255,.14);color:var(--violet)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+          <h3>Website fixes &amp; maintenance</h3>
+          <p>Broken layouts, mobile problems, slow pages, content updates — steady part-time help keeping your site healthy.</p>
+        </article>
+        <article class="service reveal">
+          <div class="icon" style="background:rgba(255,122,147,.14);color:var(--rose)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+          <h3>API integrations &amp; small tools</h3>
+          <p>Live currency rates, weather, calculators and converters connected to real data services, like the tools below.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">// projects</p>
+        <h2>Four demos recruiters can actually test</h2>
+        <p>Original builds modelled on real Dubai business needs — bookings, commerce, admin and live data. No screenshots: use them.</p>
+      </div>
+
+      <!-- 1 · BOOKING SYSTEM -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="proj-num" style="background:rgba(111,195,255,.14);color:var(--sky)">01</div>
+          <div>
+            <h3>Dubai Salon Booking System</h3>
+            <p class="desc">A complete appointment flow for a salon or clinic: pick a service and stylist, choose a date and an available time slot, add your details, and get a confirmation with a booking reference.</p>
+          </div>
+          <div class="tags"><span class="tag">Forms &amp; validation</span><span class="tag">State</span><span class="tag">CRUD</span></div>
+        </div>
+        <div class="demo">
+          <div class="bk-grid">
+            <div>
+              <label class="field-label" for="bk-service">Service</label>
+              <select class="select-input" id="bk-service">
+                <option value="Haircut &amp; styling|45|80">Haircut &amp; styling — 45 min · AED 80</option>
+                <option value="Beard trim &amp; shave|30|50">Beard trim &amp; shave — 30 min · AED 50</option>
+                <option value="Hair colour|90|220">Hair colour — 90 min · AED 220</option>
+                <option value="Facial treatment|60|180">Facial treatment — 60 min · AED 180</option>
+                <option value="Manicure &amp; pedicure|60|140">Manicure &amp; pedicure — 60 min · AED 140</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="bk-staff">Stylist</label>
+              <select class="select-input" id="bk-staff">
+                <option>Any available</option><option>Sara</option><option>Omar</option><option>Priya</option><option>Karim</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="bk-date">Date</label>
+              <input class="text-input" id="bk-date" type="date">
+            </div>
+            <div>
+              <label class="field-label" for="bk-name">Your name</label>
+              <input class="text-input" id="bk-name" type="text" placeholder="e.g. Ahmed Khan" autocomplete="name">
+            </div>
+            <div>
+              <label class="field-label" for="bk-phone">Mobile number</label>
+              <input class="text-input" id="bk-phone" type="tel" placeholder="05x xxx xxxx" autocomplete="tel">
+            </div>
+            <div style="align-self:end">
+              <button class="btn btn-lime btn-sm" id="bk-submit" type="button" style="width:100%">Confirm booking</button>
+            </div>
+          </div>
+          <p class="sub-title">Available time slots</p>
+          <div class="slot-grid" id="bk-slots" role="group" aria-label="Time slots"></div>
+          <p class="error" id="bk-error" role="alert"></p>
+          <div id="bk-confirm"></div>
+          <p class="sub-title">Your bookings</p>
+          <div id="bk-list-wrap"><p class="hint" style="margin:0">No bookings yet — your confirmed appointments will appear here. Bookings stay in this tab for the demo.</p></div>
+        </div>
+        <p class="learned"><b>What this demonstrates:</b> multi-field forms with real validation (name, UAE-style mobile, future date, chosen slot), availability logic that marks taken slots per stylist and day, generated reference codes, and a bookings list you can cancel from — the core of any salon, clinic or service-business system.</p>
+      </article>
+
+      <!-- 2 · E-COMMERCE -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="proj-num" style="background:rgba(255,180,84,.14);color:var(--amber)">02</div>
+          <div>
+            <h3>E-Commerce Storefront</h3>
+            <p class="desc">A Dubai gift shop with everything a store needs: search, category filters, sorting, product quick view, a sliding cart with quantities and totals, and a checkout flow with order confirmation.</p>
+          </div>
+          <div class="tags"><span class="tag">Catalogue UI</span><span class="tag">Cart state</span><span class="tag">Checkout flow</span></div>
+        </div>
+        <div class="demo">
+          <div class="shop-bar">
+            <div>
+              <label class="field-label" for="shop-search">Search products</label>
+              <input class="text-input" id="shop-search" type="search" placeholder="Try “oud” or “dates”…" autocomplete="off">
+            </div>
+            <div>
+              <label class="field-label" for="shop-sort">Sort by</label>
+              <select class="select-input" id="shop-sort">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </div>
+            <button class="btn btn-lime btn-sm cart-btn" id="cart-open" type="button">View cart<span class="cart-count" id="cart-count">0</span></button>
+          </div>
+          <div class="cat-row" id="shop-cats" role="group" aria-label="Categories"></div>
+          <div class="product-grid" id="product-grid"></div>
+          <div id="shop-confirm"></div>
+          <p class="hint">Demo store — checkout shows the full flow, no payment is taken.</p>
+        </div>
+        <p class="learned"><b>What this demonstrates:</b> the commercial UI employers and Shopify-style stores rely on — a searchable, filterable, sortable catalogue rendered from a product data array, quick-view modal, cart drawer with quantity controls and live totals (including delivery logic), and a validated checkout that issues an order reference.</p>
+      </article>
+
+      <!-- 3 · ADMIN DASHBOARD -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="proj-num" style="background:rgba(94,224,192,.14);color:var(--teal)">03</div>
+          <div>
+            <h3>Business Admin Dashboard</h3>
+            <p class="desc">Sales and expense tracking for a small business: KPI cards up top, add or delete records, search and filter the list, and see where money goes with a category breakdown.</p>
+          </div>
+          <div class="tags"><span class="tag">Dashboard UI</span><span class="tag">KPI cards</span><span class="tag">Search &amp; filter</span></div>
+        </div>
+        <div class="demo">
+          <div class="kpis">
+            <div class="kpi"><small>Balance</small><b id="adm-balance">AED 0</b></div>
+            <div class="kpi"><small>Income</small><b id="adm-income" style="color:var(--lime)">AED 0</b></div>
+            <div class="kpi"><small>Expenses</small><b id="adm-expenses" style="color:var(--rose)">AED 0</b></div>
+            <div class="kpi"><small>Records</small><b id="adm-count">0</b></div>
+          </div>
+          <form class="adm-form" id="adm-form">
+            <div>
+              <label class="field-label" for="adm-name">Description</label>
+              <input class="text-input" id="adm-name" type="text" placeholder="e.g. Weekend sales" autocomplete="off">
+            </div>
+            <div>
+              <label class="field-label" for="adm-amount">Amount (AED)</label>
+              <input class="text-input" id="adm-amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div>
+              <label class="field-label" for="adm-cat">Category</label>
+              <select class="select-input" id="adm-cat">
+                <option>Sales</option><option>Stock</option><option>Rent</option><option>Staff</option>
+                <option>Marketing</option><option>Utilities</option><option>Delivery</option><option>Other</option>
+              </select>
+            </div>
+            <button class="btn btn-lime btn-sm" type="submit">Add record</button>
+            <div>
+              <span class="field-label" id="adm-type-label">Type</span>
+              <div class="type-toggle" role="group" aria-labelledby="adm-type-label">
+                <button type="button" id="type-income" class="on-income">Income</button>
+                <button type="button" id="type-expense">Expense</button>
+              </div>
+            </div>
+          </form>
+          <p class="error" id="adm-error" role="alert"></p>
+          <div class="adm-cols">
+            <div>
+              <div class="adm-search">
+                <label class="field-label" for="adm-search">Search records</label>
+                <input class="text-input" id="adm-search" type="search" placeholder="Filter by name or category…" autocomplete="off">
+              </div>
+              <div id="adm-list-wrap"></div>
+            </div>
+            <div>
+              <p class="sub-title" style="margin-top:18px">Where the money goes</p>
+              <div id="adm-chart"><p class="hint" style="margin:0">Add an expense and its category bar will appear here.</p></div>
+            </div>
+          </div>
+          <p class="hint">Example business records shown — add, search or delete your own. Records live in this tab for the demo.</p>
+        </div>
+        <p class="learned"><b>What this demonstrates:</b> dashboard/CRM-style work — one data array drives KPI cards, a searchable record list and category charts through a single <code>render()</code> function, so every number on screen always agrees. Add, delete and filter update everything instantly.</p>
+      </article>
+
+      <!-- 4 · LIVE API TOOLS -->
+      <article class="project reveal">
+        <div class="project-top">
+          <div class="proj-num" style="background:rgba(201,241,111,.14);color:var(--lime)">04</div>
+          <div>
+            <h3>Live API Tools — Currency &amp; Weather</h3>
+            <p class="desc">Real data from real services: convert AED ⇄ NPR ⇄ USD with live exchange rates, and check live weather in Dubai and Kathmandu — fetched as JSON, with honest fallbacks if a service is unreachable.</p>
+          </div>
+          <div class="tags"><span class="tag">REST APIs</span><span class="tag">Fetch &amp; JSON</span><span class="tag">Error handling</span></div>
+        </div>
+        <div class="demo">
+          <p class="api-sub">Currency converter</p>
+          <div class="fx-grid">
+            <div>
+              <label class="field-label" for="fx-amount">Amount</label>
+              <input class="text-input" id="fx-amount" type="number" inputmode="decimal" min="0" value="1000">
+            </div>
+            <div>
+              <label class="field-label" for="fx-from">From</label>
+              <select class="select-input" id="fx-from">
+                <option value="AED" selected>AED — UAE Dirham</option>
+                <option value="NPR">NPR — Nepali Rupee</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="INR">INR — Indian Rupee</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+              </select>
+            </div>
+            <button class="swap-btn" id="fx-swap" type="button" aria-label="Swap currencies">⇄</button>
+            <div>
+              <label class="field-label" for="fx-to">To</label>
+              <select class="select-input" id="fx-to">
+                <option value="AED">AED — UAE Dirham</option>
+                <option value="NPR" selected>NPR — Nepali Rupee</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="INR">INR — Indian Rupee</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+              </select>
+            </div>
+          </div>
+          <div class="fx-result" aria-live="polite">
+            <p class="from" id="fx-from-line">AED 1,000 =</p>
+            <p class="to" id="fx-to-line">…</p>
+            <p class="rate" id="fx-rate-line">Fetching live rates…</p>
+          </div>
+          <div class="quick-row" role="group" aria-label="Quick amounts">
+            <button class="chip" type="button" data-amt="100">100</button>
+            <button class="chip" type="button" data-amt="500">500</button>
+            <button class="chip" type="button" data-amt="1000">1,000</button>
+            <button class="chip" type="button" data-amt="5000">5,000</button>
+            <button class="chip" type="button" data-amt="10000">10,000</button>
+          </div>
+          <p class="source-line" id="fx-source">Rates: loading…</p>
+
+          <p class="api-sub">Dubai &amp; Kathmandu weather</p>
+          <div class="weather-grid">
+            <div class="wx dubai" id="wx-dubai"><p class="loading">Loading Dubai weather…</p></div>
+            <div class="wx ktm" id="wx-ktm"><p class="loading">Loading Kathmandu weather…</p></div>
+          </div>
+          <p class="source-line" id="wx-source">Weather data: Open-Meteo · updating…</p>
+        </div>
+        <p class="learned"><b>What this demonstrates:</b> REST API integration with <code>fetch()</code> — requesting JSON, converting through a USD base rate, translating weather codes into plain words, formatting numbers with <code>Intl.NumberFormat</code>, and graceful loading/error states instead of a broken page.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">// skills</p>
+        <h2>Honest skills, clear direction</h2>
+        <p>What I work with today on the left; the in-demand stack I'm actively learning next on the right. No inflated claims.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-panel reveal">
+          <h3>Working with now</h3>
+          <p class="panel-sub">Used in the demos above and my daily study.</p>
+          <div class="skill-row"><div class="row-top"><b>HTML</b><span>Semantic structure</span></div><div class="bar"><i style="width:85%"></i></div></div>
+          <div class="skill-row"><div class="row-top"><b>CSS · Responsive design</b><span>Flexbox, Grid, mobile-first</span></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="skill-row"><div class="row-top"><b>JavaScript &amp; DOM</b><span>Logic, events, state, forms</span></div><div class="bar"><i style="width:72%"></i></div></div>
+          <div class="skill-row"><div class="row-top"><b>REST APIs</b><span>Fetch, JSON, live data</span></div><div class="bar"><i style="width:55%"></i></div></div>
+          <div class="skill-row"><div class="row-top"><b>Bootstrap</b><span>Fast responsive layouts</span></div><div class="bar"><i style="width:65%"></i></div></div>
+          <div class="skill-row"><div class="row-top"><b>Node.js &amp; npm</b><span>Packages, terminal workflow</span></div><div class="bar"><i style="width:48%"></i></div></div>
+        </div>
+        <div class="skill-panel reveal">
+          <h3>Currently learning next</h3>
+          <p class="panel-sub">My roadmap, in order — the stack Dubai listings ask for.</p>
+          <ol class="roadmap">
+            <li><span class="step">NEXT</span><div><b>Express.js &amp; EJS</b><span>Real servers and dynamic pages on Node.</span></div></li>
+            <li><span class="step">THEN</span><div><b>Git &amp; GitHub</b><span>Version control and team workflow.</span></div></li>
+            <li><span class="step">THEN</span><div><b>React</b><span>Component-based front ends.</span></div></li>
+            <li><span class="step">THEN</span><div><b>TypeScript &amp; Tailwind CSS</b><span>Typed code and utility-first styling.</span></div></li>
+            <li><span class="step">THEN</span><div><b>Databases</b><span>PostgreSQL / MongoDB / MySQL and SQL basics.</span></div></li>
+            <li><span class="step">THEN</span><div><b>Next.js</b><span>Full-stack React, the top Dubai request.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY HIRE ME ================= -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">// why me</p>
+        <h2>Why hire me part-time</h2>
+        <p>A junior who is honest about his level, serious about the work, and easy to manage.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why reveal"><span class="num">01</span>
+          <h3>Dubai-based, flexible hours</h3>
+          <p>I'm in your timezone and available for part-time, freelance and project-based work — in person in Dubai or remote — and ready to start.</p>
+        </article>
+        <article class="why reveal"><span class="num">02</span>
+          <h3>Fast, structured learner</h3>
+          <p>I study full-stack development daily and follow a clear roadmap toward React, TypeScript and Next.js — skills your team gains as I grow.</p>
+        </article>
+        <article class="why reveal"><span class="num">03</span>
+          <h3>AI-assisted, human-checked</h3>
+          <p>I use modern AI coding tools to move faster, then read, test and understand the code myself — speed without copy-paste guesswork.</p>
+        </article>
+        <article class="why reveal"><span class="num">04</span>
+          <h3>Clear, honest communication</h3>
+          <p>I say what I can do, what I'm learning, and what something will take — in plain language, with regular progress updates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>Looking for part-time web help in Dubai?</h2>
+        <p>Whether it's a booking page for your salon, a storefront for your products, a dashboard for your numbers, or steady website maintenance — I'd love to help, learn your business, and earn a long-term place on your team. The fastest way to reach me is WhatsApp.</p>
+        <div class="contact-actions">
+          <a class="contact-link primary" href="https://wa.me/971529678800?text=Hi%20Ali%2C%20I%20saw%20your%20portfolio%20and%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Message Ali on WhatsApp at +971 52 967 8800">
+            <span class="c-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1.5-1.5 2.5 1c-.3 1.7-1.6 2.5-3.2 2.2-4.4-.8-7.8-4.2-8.6-8.6C5.4 6.9 6.3 5.6 8 5.3l1 2.5-1.5 1.5z" fill="currentColor" stroke="none"/></svg></span>
+            <span><small>WhatsApp · fastest reply</small><b>+971 52 967 8800</b></span>
+            <span class="c-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="contact-link" href="mailto:mr.ali33a@gmail.com?subject=Portfolio%20enquiry%20—%20project%20or%20part-time%20role" aria-label="Email Ali at mr.ali33a@gmail.com">
+            <span class="c-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email</small><b>mr.ali33a@gmail.com</b></span>
+            <span class="c-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="contact-link" href="https://github.com/Mujaphphar" target="_blank" rel="noopener" aria-label="View Ali's GitHub profile, github.com/Mujaphphar">
+            <span class="c-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+            <span><small>GitHub</small><b>github.com/Mujaphphar</b></span>
+            <span class="c-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="contact-location">Based in <b>Dubai, UAE</b> · Available for part-time, freelance &amp; project-based work · <a href="#projects" style="color:var(--lime);font-weight:800;text-decoration:none">Review my demos</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b>Mujaphphar Ali Mu</b> · Dubai, UAE · Part-time / freelance / project-based</span>
+    <span class="foot-links">
+      <a href="https://wa.me/971529678800?text=Hi%20Ali%2C%20I%20saw%20your%20portfolio%20and%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:mr.ali33a@gmail.com">mr.ali33a@gmail.com</a>
+      <a href="https://github.com/Mujaphphar" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<!-- cart drawer + overlay + modal (shop) -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><b>Your cart</b><button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="overlay open" id="modal-overlay"></div>
+  <div class="modal-card" id="modal-card"></div>
+</div>
+
+<script>
+/* ================================================================
+   Ali's portfolio demos — plain JavaScript, commented so every
+   part can be read, learned from, and explained to an employer.
+   ================================================================ */
+function esc(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML;}
+function money(v){return 'AED '+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+/* ---------- reveal on scroll ---------- */
+(function(){
+  document.documentElement.classList.add('js');
+  var els=document.querySelectorAll('.reveal');
+  // fail-safe: never leave content invisible if the observer misbehaves
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},4000);
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.08});
+  els.forEach(function(e){io.observe(e);});
+})();
+
+/* ---------- hero typing ---------- */
+(function(){
+  var el=document.getElementById('typed');
+  var words=['booking systems','online stores','business dashboards','live API tools','websites for small businesses'];
+  var wi=0,ci=words[0].length,deleting=false;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function tick(){
+    var word=words[wi];el.textContent=word.slice(0,ci);
+    var delay=deleting?38:72;
+    if(!deleting&&ci===word.length){delay=1700;deleting=true;}
+    else if(deleting&&ci===0){deleting=false;wi=(wi+1)%words.length;delay=320;}
+    else ci+=deleting?-1:1;
+    setTimeout(tick,delay);
+  }
+  setTimeout(tick,1900);
+})();
+
+/* ---------- hero clock ---------- */
+(function(){
+  var el=document.getElementById('dash-clock');
+  function update(){
+    try{el.textContent='Dubai '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'});}
+    catch(e){el.textContent='';}
+  }
+  update();setInterval(update,30000);
+})();
+
+/* ================================================================
+   1) BOOKING SYSTEM
+   Availability is deterministic: a simple hash of date+staff+slot
+   decides which slots are already taken, so it behaves like a
+   real system without a server. Bookings live in one array.
+   ================================================================ */
+(function(){
+  var serviceEl=document.getElementById('bk-service');
+  var staffEl=document.getElementById('bk-staff');
+  var dateEl=document.getElementById('bk-date');
+  var nameEl=document.getElementById('bk-name');
+  var phoneEl=document.getElementById('bk-phone');
+  var slotsEl=document.getElementById('bk-slots');
+  var errorEl=document.getElementById('bk-error');
+  var confirmEl=document.getElementById('bk-confirm');
+  var listWrap=document.getElementById('bk-list-wrap');
+  var bookings=[],chosenSlot='';
+
+  var today=new Date();
+  var iso=today.toISOString().slice(0,10);
+  dateEl.min=iso;dateEl.value=iso;
+
+  var SLOT_TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+  function isTaken(date,staff,slot){
+    // already booked in this session?
+    for(var i=0;i<bookings.length;i++){
+      if(bookings[i].date===date&&bookings[i].slot===slot&&
+         (bookings[i].staff===staff||staff==='Any available'||bookings[i].staff==='Any available'))return true;
+    }
+    // pretend-existing appointments: hash the combination
+    var s=date+staff+slot,h=0;
+    for(var j=0;j<s.length;j++)h=(h*31+s.charCodeAt(j))%997;
+    return h%4===0; // roughly a quarter of slots taken
+  }
+  function renderSlots(){
+    chosenSlot='';
+    slotsEl.innerHTML=SLOT_TIMES.map(function(slot){
+      var taken=isTaken(dateEl.value,staffEl.value,slot);
+      return '<button type="button" class="slot" data-slot="'+slot+'"'+(taken?' disabled':'')+'>'+slot+'</button>';
+    }).join('');
+    slotsEl.querySelectorAll('.slot:not(:disabled)').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        slotsEl.querySelectorAll('.slot').forEach(function(b){b.classList.remove('on');});
+        btn.classList.add('on');chosenSlot=btn.getAttribute('data-slot');errorEl.textContent='';
+      });
+    });
+  }
+  function renderBookings(){
+    if(!bookings.length){
+      listWrap.innerHTML='<p class="hint" style="margin:0">No bookings yet — your confirmed appointments will appear here. Bookings stay in this tab for the demo.</p>';
+      return;
+    }
+    listWrap.innerHTML='<ul class="bk-list">'+bookings.map(function(b,i){
+      return '<li><span class="what"><b>'+esc(b.service)+' with '+esc(b.staff)+'</b>'+
+        '<span>'+esc(b.dateLabel)+' at '+esc(b.slot)+' · '+esc(b.name)+' · ref <span class="ref">'+esc(b.ref)+'</span></span></span>'+
+        '<b>'+money(b.price)+'</b>'+
+        '<button type="button" class="del-btn" data-cancel="'+i+'">Cancel</button></li>';
+    }).join('')+'</ul>';
+    listWrap.querySelectorAll('[data-cancel]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        bookings.splice(parseInt(btn.getAttribute('data-cancel'),10),1);
+        confirmEl.innerHTML='';renderBookings();renderSlots();
+      });
+    });
+  }
+  [dateEl,staffEl].forEach(function(el){el.addEventListener('change',renderSlots);});
+
+  document.getElementById('bk-submit').addEventListener('click',function(){
+    var parts=serviceEl.value.split('|');
+    var service=parts[0],duration=parts[1],price=parseFloat(parts[2]);
+    var name=nameEl.value.trim(),phone=phoneEl.value.replace(/[\s-]/g,'');
+    if(!dateEl.value||dateEl.value<iso){errorEl.textContent='Please choose a date from today onwards.';dateEl.focus();return;}
+    if(!chosenSlot){errorEl.textContent='Please pick an available time slot.';return;}
+    if(name.length<2){errorEl.textContent='Please enter your name.';nameEl.focus();return;}
+    if(!/^(\+971|0)5\d{8}$/.test(phone)){errorEl.textContent='Please enter a valid UAE mobile, e.g. 050 123 4567.';phoneEl.focus();return;}
+    errorEl.textContent='';
+    var ref='BK-'+Math.random().toString(36).slice(2,7).toUpperCase();
+    var dateLabel=new Date(dateEl.value+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    var booking={service:service,duration:duration,price:price,staff:staffEl.value,
+                 date:dateEl.value,dateLabel:dateLabel,slot:chosenSlot,name:name,ref:ref};
+    bookings.push(booking);
+    confirmEl.innerHTML='<div class="success-box"><h4>Booking confirmed, '+esc(name.split(' ')[0])+'!</h4>'+
+      '<p>'+esc(service)+' ('+esc(duration)+' min) with '+esc(staffEl.value)+'</p>'+
+      '<p>'+esc(dateLabel)+' at '+esc(chosenSlot)+' · '+money(price)+' payable at the salon</p>'+
+      '<p>Booking reference: <span class="ref">'+esc(ref)+'</span></p></div>';
+    renderBookings();renderSlots();
+  });
+  renderSlots();
+})();
+
+/* ================================================================
+   2) E-COMMERCE STOREFRONT
+   Products = data array. Catalogue, cart drawer and checkout all
+   render from state (filter/search/sort + cart object).
+   ================================================================ */
+(function(){
+  var PRODUCTS=[
+    {id:1,name:'Royal Oud Perfume 50ml',cat:'Fragrance',price:189,tag:'RO',hue:'linear-gradient(140deg,#8a5a2b,#5b3a17)',desc:'Rich Cambodian oud with amber and musk — a signature Dubai scent in a gift-ready bottle.'},
+    {id:2,name:'Medjool Dates Gift Box 1kg',cat:'Food',price:95,tag:'MD',hue:'linear-gradient(140deg,#b0722f,#7a4a1c)',desc:'Plump, caramel-sweet Medjool dates in a premium gift box. Perfect for Ramadan and Eid gifting.'},
+    {id:3,name:'Arabic Coffee Set',cat:'Home',price:145,tag:'AC',hue:'linear-gradient(140deg,#6b4f35,#3f2d1e)',desc:'Traditional dallah pot with six finjan cups, finished in brushed brass.'},
+    {id:4,name:'Saffron Threads 2g',cat:'Food',price:120,tag:'SF',hue:'linear-gradient(140deg,#d98a2b,#a85f14)',desc:'Grade-1 Persian saffron threads for rice, desserts and karak chai.'},
+    {id:5,name:'Argan Hair Oil 100ml',cat:'Beauty',price:75,tag:'AH',hue:'linear-gradient(140deg,#c2a13d,#8f741f)',desc:'Cold-pressed argan oil for shine and frizz control, suitable for all hair types.'},
+    {id:6,name:'Bakhoor Incense Chips',cat:'Fragrance',price:65,tag:'BK',hue:'linear-gradient(140deg,#7a4a6b,#4c2c42)',desc:'Fragrant oud chips for home majlis evenings — warm, woody and long-lasting.'},
+    {id:7,name:'Camel Milk Chocolate',cat:'Food',price:38,tag:'CM',hue:'linear-gradient(140deg,#a9714b,#6f4527)',desc:'Dubai-made camel milk chocolate with a hint of cardamom. A favourite souvenir.'},
+    {id:8,name:'Desert Rose Candle',cat:'Home',price:58,tag:'DR',hue:'linear-gradient(140deg,#c46a7d,#8a4256)',desc:'Hand-poured soy candle with rose, oud and warm sand notes. 45-hour burn time.'}
+  ];
+  var CATS=['All','Fragrance','Food','Home','Beauty'];
+  var state={cat:'All',search:'',sort:'featured'};
+  var cart={}; // productId -> quantity
+
+  var grid=document.getElementById('product-grid');
+  var catsEl=document.getElementById('shop-cats');
+  var searchEl=document.getElementById('shop-search');
+  var sortEl=document.getElementById('shop-sort');
+  var overlay=document.getElementById('overlay');
+  var drawer=document.getElementById('cart-drawer');
+  var cartBody=document.getElementById('cart-body');
+  var cartFoot=document.getElementById('cart-foot');
+  var cartCount=document.getElementById('cart-count');
+  var modal=document.getElementById('modal');
+  var modalCard=document.getElementById('modal-card');
+
+  function byId(id){return PRODUCTS.filter(function(p){return p.id===id;})[0];}
+  function cartItems(){return Object.keys(cart).map(function(id){return{product:byId(+id),qty:cart[id]};});}
+  function cartQty(){return cartItems().reduce(function(s,i){return s+i.qty;},0);}
+  function cartSubtotal(){return cartItems().reduce(function(s,i){return s+i.product.price*i.qty;},0);}
+
+  function renderCats(){
+    catsEl.innerHTML=CATS.map(function(c){
+      return '<button type="button" class="chip'+(state.cat===c?' on':'')+'" data-cat="'+c+'">'+c+'</button>';
+    }).join('');
+    catsEl.querySelectorAll('[data-cat]').forEach(function(btn){
+      btn.addEventListener('click',function(){state.cat=btn.getAttribute('data-cat');renderCats();renderGrid();});
+    });
+  }
+  function visibleProducts(){
+    var list=PRODUCTS.filter(function(p){
+      return (state.cat==='All'||p.cat===state.cat)&&
+             p.name.toLowerCase().indexOf(state.search.toLowerCase())>-1;
+    });
+    if(state.sort==='low')list=list.slice().sort(function(a,b){return a.price-b.price;});
+    if(state.sort==='high')list=list.slice().sort(function(a,b){return b.price-a.price;});
+    if(state.sort==='name')list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
+    return list;
+  }
+  function renderGrid(){
+    var list=visibleProducts();
+    if(!list.length){grid.innerHTML='<p class="shop-empty">No products match — try a different search or category.</p>';return;}
+    grid.innerHTML=list.map(function(p){
+      return '<article class="product"><div class="thumb" style="background:'+p.hue+'">'+p.tag+'</div>'+
+        '<div class="body"><span class="cat">'+esc(p.cat)+'</span><h4>'+esc(p.name)+'</h4>'+
+        '<p class="price">'+money(p.price)+'</p>'+
+        '<div class="actions"><button type="button" class="view-btn" data-view="'+p.id+'">Quick view</button>'+
+        '<button type="button" class="add-btn" data-add="'+p.id+'">Add to cart</button></div></div></article>';
+    }).join('');
+    grid.querySelectorAll('[data-add]').forEach(function(b){
+      b.addEventListener('click',function(){addToCart(+b.getAttribute('data-add'));});
+    });
+    grid.querySelectorAll('[data-view]').forEach(function(b){
+      b.addEventListener('click',function(){quickView(+b.getAttribute('data-view'));});
+    });
+  }
+  function addToCart(id){
+    cart[id]=(cart[id]||0)+1;renderCart();
+    cartCount.textContent=cartQty();
+  }
+  function renderCart(){
+    cartCount.textContent=cartQty();
+    var items=cartItems();
+    if(!items.length){
+      cartBody.innerHTML='<p class="hint" style="text-align:center;padding:30px 0">Your cart is empty — add something nice from the shop.</p>';
+      cartFoot.innerHTML='';
+      return;
+    }
+    cartBody.innerHTML=items.map(function(i){
+      return '<div class="cart-item"><span class="swatch" style="background:'+i.product.hue+'">'+i.product.tag+'</span>'+
+        '<span class="info"><b>'+esc(i.product.name)+'</b><span>'+money(i.product.price)+' each</span></span>'+
+        '<span class="qty"><button type="button" data-dec="'+i.product.id+'" aria-label="Decrease quantity">−</button>'+
+        '<b>'+i.qty+'</b><button type="button" data-inc="'+i.product.id+'" aria-label="Increase quantity">+</button></span></div>';
+    }).join('');
+    var sub=cartSubtotal(),delivery=sub>=150?0:20;
+    cartFoot.innerHTML=
+      '<div class="total-row"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+
+      '<div class="total-row"><span>Delivery '+(delivery===0?'(free over AED 150)':'(free over AED 150)')+'</span><span>'+(delivery===0?'FREE':money(delivery))+'</span></div>'+
+      '<div class="total-row grand"><span>Total</span><span>'+money(sub+delivery)+'</span></div>'+
+      '<button class="btn btn-lime" type="button" id="checkout-btn">Checkout</button>';
+    cartBody.querySelectorAll('[data-inc]').forEach(function(b){
+      b.addEventListener('click',function(){cart[b.getAttribute('data-inc')]++;renderCart();});
+    });
+    cartBody.querySelectorAll('[data-dec]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var id=b.getAttribute('data-dec');cart[id]--;if(cart[id]<=0)delete cart[id];renderCart();
+      });
+    });
+    document.getElementById('checkout-btn').addEventListener('click',showCheckout);
+  }
+  function openCart(){drawer.classList.add('open');overlay.classList.add('open');drawer.setAttribute('aria-hidden','false');}
+  function closeCart(){drawer.classList.remove('open');overlay.classList.remove('open');drawer.setAttribute('aria-hidden','true');}
+  document.getElementById('cart-open').addEventListener('click',openCart);
+  document.getElementById('cart-close').addEventListener('click',closeCart);
+  overlay.addEventListener('click',closeCart);
+
+  function openModal(html){modalCard.innerHTML=html;modal.classList.add('open');}
+  function closeModal(){modal.classList.remove('open');}
+  document.getElementById('modal-overlay').addEventListener('click',closeModal);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeCart();}});
+
+  function quickView(id){
+    var p=byId(id);
+    openModal('<div class="qv-thumb" style="background:'+p.hue+'">'+p.tag+'</div>'+
+      '<span class="cat" style="font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)">'+esc(p.cat)+'</span>'+
+      '<h3>'+esc(p.name)+'</h3><p class="price">'+money(p.price)+'</p><p>'+esc(p.desc)+'</p>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">'+
+      '<button class="btn btn-lime btn-sm" type="button" id="qv-add">Add to cart</button>'+
+      '<button class="btn btn-ghost btn-sm" type="button" id="qv-close">Keep browsing</button></div>');
+    document.getElementById('qv-add').addEventListener('click',function(){addToCart(id);closeModal();openCart();});
+    document.getElementById('qv-close').addEventListener('click',closeModal);
+  }
+  function showCheckout(){
+    closeCart();
+    var sub=cartSubtotal(),delivery=sub>=150?0:20,total=sub+delivery;
+    openModal('<h3>Checkout</h3><p>Demo checkout — no payment is taken. Total to pay: <b style="color:var(--lime)">'+money(total)+'</b></p>'+
+      '<form class="checkout-grid" id="checkout-form">'+
+      '<div><label class="field-label" for="co-name">Full name</label><input class="text-input" id="co-name" type="text" placeholder="Your name"></div>'+
+      '<div><label class="field-label" for="co-phone">Mobile number</label><input class="text-input" id="co-phone" type="tel" placeholder="05x xxx xxxx"></div>'+
+      '<div><label class="field-label" for="co-address">Delivery address</label><input class="text-input" id="co-address" type="text" placeholder="Building, street, area, Dubai"></div>'+
+      '<div><label class="field-label" for="co-pay">Payment</label><select class="select-input" id="co-pay"><option>Cash on delivery</option><option>Card on delivery</option></select></div>'+
+      '<p class="error" id="co-error" role="alert"></p>'+
+      '<button class="btn btn-lime" type="submit">Place order · '+money(total)+'</button></form>');
+    document.getElementById('checkout-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=document.getElementById('co-name').value.trim();
+      var phone=document.getElementById('co-phone').value.replace(/[\s-]/g,'');
+      var address=document.getElementById('co-address').value.trim();
+      var err=document.getElementById('co-error');
+      if(name.length<2){err.textContent='Please enter your name.';return;}
+      if(!/^(\+971|0)5\d{8}$/.test(phone)){err.textContent='Please enter a valid UAE mobile, e.g. 050 123 4567.';return;}
+      if(address.length<8){err.textContent='Please enter your delivery address.';return;}
+      var ref='ORD-'+Math.random().toString(36).slice(2,7).toUpperCase();
+      var count=cartQty();
+      cart={};renderCart();closeModal();
+      document.getElementById('shop-confirm').innerHTML=
+        '<div class="success-box"><h4>Order placed — thank you, '+esc(name.split(' ')[0])+'!</h4>'+
+        '<p>'+count+' item(s) · '+money(total)+' · delivery to '+esc(address)+'</p>'+
+        '<p>Order reference: <span class="ref">'+esc(ref)+'</span> · estimated delivery within 24 hours in Dubai.</p></div>';
+      document.getElementById('shop-confirm').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  }
+
+  searchEl.addEventListener('input',function(){state.search=searchEl.value;renderGrid();});
+  sortEl.addEventListener('change',function(){state.sort=sortEl.value;renderGrid();});
+  renderCats();renderGrid();renderCart();
+})();
+
+/* ================================================================
+   3) ADMIN DASHBOARD — KPI cards + searchable records + chart
+   ================================================================ */
+(function(){
+  var COLORS={Sales:'#c9f16f',Stock:'#ffb454',Rent:'#b79cff',Staff:'#6fc3ff',
+              Marketing:'#ff7a93',Utilities:'#5ee0c0',Delivery:'#ffd166',Other:'#a9b3c6'};
+  var records=[
+    {name:'Weekend shop sales',amount:2850,category:'Sales',type:'income'},
+    {name:'Online orders',amount:1240,category:'Sales',type:'income'},
+    {name:'New stock purchase',amount:1600,category:'Stock',type:'expense'},
+    {name:'Shop rent (monthly)',amount:2200,category:'Rent',type:'expense'},
+    {name:'Part-time staff wages',amount:900,category:'Staff',type:'expense'},
+    {name:'Instagram ads',amount:250,category:'Marketing',type:'expense'},
+    {name:'DEWA utilities',amount:340,category:'Utilities',type:'expense'}
+  ];
+  var entryType='income',query='';
+  var form=document.getElementById('adm-form');
+  var nameEl=document.getElementById('adm-name');
+  var amountEl=document.getElementById('adm-amount');
+  var catEl=document.getElementById('adm-cat');
+  var errorEl=document.getElementById('adm-error');
+  var listWrap=document.getElementById('adm-list-wrap');
+  var chartEl=document.getElementById('adm-chart');
+
+  function render(){
+    var income=0,expenses=0,byCat={};
+    records.forEach(function(r){
+      if(r.type==='income')income+=r.amount;
+      else{expenses+=r.amount;byCat[r.category]=(byCat[r.category]||0)+r.amount;}
+    });
+    document.getElementById('adm-balance').textContent=money(income-expenses);
+    document.getElementById('adm-income').textContent=money(income);
+    document.getElementById('adm-expenses').textContent=money(expenses);
+    document.getElementById('adm-count').textContent=records.length;
+
+    var visible=records.filter(function(r){
+      return (r.name+' '+r.category).toLowerCase().indexOf(query.toLowerCase())>-1;
+    });
+    if(!visible.length){
+      listWrap.innerHTML='<p class="exp-empty">No records match your search.</p>';
+    }else{
+      listWrap.innerHTML='<ul class="rec-list">'+visible.slice().reverse().map(function(r){
+        var idx=records.indexOf(r);
+        return '<li><span class="cat-dot" style="background:'+(COLORS[r.category]||'#a9b3c6')+'"></span>'+
+          '<span class="what"><b>'+esc(r.name)+'</b><span>'+esc(r.category)+' · '+r.type+'</span></span>'+
+          '<span class="amt '+(r.type==='income'?'plus':'minus')+'">'+(r.type==='income'?'+':'−')+money(r.amount).replace('AED ','')+'</span>'+
+          '<button type="button" class="del-btn" data-del="'+idx+'" aria-label="Delete '+esc(r.name)+'">✕</button></li>';
+      }).join('')+'</ul>';
+      listWrap.querySelectorAll('[data-del]').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          records.splice(parseInt(btn.getAttribute('data-del'),10),1);render();
+        });
+      });
+    }
+    var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];});
+    if(!cats.length){
+      chartEl.innerHTML='<p class="hint" style="margin:0">Add an expense and its category bar will appear here.</p>';
+    }else{
+      var max=byCat[cats[0]];
+      chartEl.innerHTML=cats.map(function(cat){
+        var pct=Math.round(byCat[cat]/max*100);
+        var share=expenses?Math.round(byCat[cat]/expenses*100):0;
+        return '<div class="bar-row"><div class="bar-label"><span>'+esc(cat)+' · '+share+'%</span><b>'+money(byCat[cat])+'</b></div>'+
+          '<div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+(COLORS[cat]||'#a9b3c6')+'"></div></div></div>';
+      }).join('');
+    }
+  }
+  var btnInc=document.getElementById('type-income');
+  var btnExp=document.getElementById('type-expense');
+  function setType(t){
+    entryType=t;
+    btnInc.className=t==='income'?'on-income':'';
+    btnExp.className=t==='expense'?'on-expense':'';
+    if(t==='income')catEl.value='Sales';
+  }
+  btnInc.addEventListener('click',function(){setType('income');});
+  btnExp.addEventListener('click',function(){setType('expense');});
+  document.getElementById('adm-search').addEventListener('input',function(e){query=e.target.value;render();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=nameEl.value.trim(),amount=parseFloat(amountEl.value);
+    if(!name){errorEl.textContent='Give the record a description.';nameEl.focus();return;}
+    if(isNaN(amount)||amount<=0){errorEl.textContent='Enter an amount greater than 0.';amountEl.focus();return;}
+    errorEl.textContent='';
+    records.push({name:name,amount:amount,category:catEl.value,type:entryType});
+    nameEl.value='';amountEl.value='';nameEl.focus();render();
+  });
+  render();
+})();
+
+/* ================================================================
+   4a) CURRENCY CONVERTER — live rates, honest fallback
+   ================================================================ */
+(function(){
+  var FALLBACK={USD:1,AED:3.6725,NPR:133.5,INR:83.4,EUR:0.92,GBP:0.79};
+  var rates=null;
+  var amountEl=document.getElementById('fx-amount');
+  var fromEl=document.getElementById('fx-from');
+  var toEl=document.getElementById('fx-to');
+  function fmt(v,code){
+    return new Intl.NumberFormat('en-US',{style:'currency',currency:code,
+      maximumFractionDigits:v>=100?0:2}).format(v);
+  }
+  function convert(amount,from,to){return amount/rates[from]*rates[to];}
+  function render(){
+    if(!rates)return;
+    var amount=parseFloat(amountEl.value);
+    if(isNaN(amount)||amount<0)amount=0;
+    document.getElementById('fx-from-line').textContent=fmt(amount,fromEl.value)+' =';
+    document.getElementById('fx-to-line').textContent=fmt(convert(amount,fromEl.value,toEl.value),toEl.value);
+    var one=convert(1,fromEl.value,toEl.value);
+    document.getElementById('fx-rate-line').textContent='1 '+fromEl.value+' = '+
+      one.toLocaleString('en-US',{maximumFractionDigits:one>=10?2:4})+' '+toEl.value;
+    document.getElementById('dash-fx').textContent=
+      convert(1,'AED','NPR').toLocaleString('en-US',{maximumFractionDigits:2});
+    document.getElementById('dash-usd').textContent=
+      convert(1,'USD','AED').toLocaleString('en-US',{maximumFractionDigits:2});
+  }
+  function useRates(r,live,when){
+    rates=r;
+    document.getElementById('fx-source').textContent=live
+      ?'Live rates from open.er-api.com · updated '+when
+      :'Live rates unavailable right now — showing approximate rates. Check before sending money.';
+    document.getElementById('dash-note').textContent=live
+      ?'Real data, fetched in your browser.'
+      :'Approximate rates — live data unavailable right now.';
+    render();
+  }
+  fetch('https://open.er-api.com/v6/latest/USD')
+    .then(function(res){if(!res.ok)throw new Error('bad');return res.json();})
+    .then(function(data){
+      if(!data||!data.rates||!data.rates.AED||!data.rates.NPR)throw new Error('no rates');
+      var when=data.time_last_update_utc
+        ?new Date(data.time_last_update_utc).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+        :'today';
+      useRates(data.rates,true,when);
+    })
+    .catch(function(){useRates(FALLBACK,false,'');});
+  [amountEl,fromEl,toEl].forEach(function(el){
+    el.addEventListener('input',render);el.addEventListener('change',render);
+  });
+  document.getElementById('fx-swap').addEventListener('click',function(){
+    var t=fromEl.value;fromEl.value=toEl.value;toEl.value=t;render();
+  });
+  document.querySelectorAll('.chip[data-amt]').forEach(function(chip){
+    chip.addEventListener('click',function(){amountEl.value=chip.getAttribute('data-amt');render();});
+  });
+})();
+
+/* ================================================================
+   4b) WEATHER — Open-Meteo, both cities in parallel
+   ================================================================ */
+(function(){
+  var CITIES=[
+    {id:'wx-dubai',dash:'dash-dubai',dashSub:'dash-dubai-sub',name:'Dubai',country:'UAE',lat:25.2048,lon:55.2708},
+    {id:'wx-ktm',dash:'dash-ktm',dashSub:'dash-ktm-sub',name:'Kathmandu',country:'Nepal',lat:27.7172,lon:85.3240}
+  ];
+  var CODES={0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Foggy',
+    51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',
+    71:'Light snow',73:'Snow',75:'Heavy snow',80:'Light showers',81:'Showers',82:'Heavy showers',
+    95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with hail'};
+  function loadCity(city){
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+city.lat+'&longitude='+city.lon+
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m'+
+      '&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1';
+    return fetch(url)
+      .then(function(res){if(!res.ok)throw new Error('bad');return res.json();})
+      .then(function(data){
+        var c=data.current,d=data.daily;
+        var cond=CODES[c.weather_code]||'Mixed conditions';
+        var temp=Math.round(c.temperature_2m);
+        document.getElementById(city.id).innerHTML=
+          '<div class="city">'+city.name+', '+city.country+'<span>'+esc(data.timezone_abbreviation||'')+'</span></div>'+
+          '<div class="temp">'+temp+'°C</div>'+
+          '<p class="cond">'+cond+' · feels like '+Math.round(c.apparent_temperature)+'°C</p>'+
+          '<div class="wx-stats">'+
+          '<div><small>Humidity</small><b>'+Math.round(c.relative_humidity_2m)+'%</b></div>'+
+          '<div><small>Wind</small><b>'+Math.round(c.wind_speed_10m)+' km/h</b></div>'+
+          '<div><small>Today</small><b>'+Math.round(d.temperature_2m_min[0])+'° – '+Math.round(d.temperature_2m_max[0])+'°</b></div></div>';
+        document.getElementById(city.dash).textContent=temp+'°C';
+        document.getElementById(city.dashSub).textContent=cond.toLowerCase();
+        return true;
+      })
+      .catch(function(){
+        document.getElementById(city.id).innerHTML=
+          '<div class="city">'+city.name+', '+city.country+'</div>'+
+          '<p class="loading">Weather unavailable right now —<br>please check your connection and refresh.</p>';
+        document.getElementById(city.dash).textContent='—';
+        document.getElementById(city.dashSub).textContent='unavailable';
+        return false;
+      });
+  }
+  Promise.all(CITIES.map(loadCity)).then(function(results){
+    var ok=results.filter(Boolean).length;
+    document.getElementById('wx-source').textContent=ok
+      ?'Live weather from Open-Meteo · fetched just now in your browser'
+      :'Weather service unreachable — the rest of the page still works.';
+  });
+})();
+</script>
+</body>
+</html>
