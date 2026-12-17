@@ -2,7 +2,7 @@
 
 Aspiring Full-Stack Web Developer based in Dubai, UAE. Available for part-time, freelance and project-based work (Dubai / remote).
 
-Live portfolio: https://muse.ai/s/portfolio-ay6xsxnxvxwavxkk/Zs3oEmdfGn3iZft3v8YTyQR4YqQ-mO8zvmAwRkeZdvo
+Live portfolio: https://mujaphphar.github.io/Ali-s-portfolio/
 
 ## Featured projects (live demos in my portfolio)
 
