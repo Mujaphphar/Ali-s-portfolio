@@ -24,3 +24,7 @@ Express.js, EJS, Git & GitHub, React, TypeScript, Tailwind CSS, databases, Next.
 
 ## Services
 Business landing pages, e-commerce storefronts, booking systems, dashboards/admin panels, website fixes and maintenance, API integrations.
+
+## Contact
+- LinkedIn: https://www.linkedin.com/in/mujaphphar-ali-mu/
+- Portfolio: https://mujaphphar.github.io/Ali-s-portfolio/
